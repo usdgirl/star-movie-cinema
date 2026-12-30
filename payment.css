@@ -1,0 +1,180 @@
+
+/* ======================================
+   星影電影院｜模擬付款頁面
+====================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px 16px;
+    font-family: Arial, "Noto Sans TC", sans-serif;
+    color: #ffffff;
+    background: linear-gradient(135deg, #080d1c, #111b35, #080d1c);
+}
+
+/* 主要容器 */
+
+.payment-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* 頁面標題 */
+
+.payment-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.payment-header h1 {
+    margin-bottom: 10px;
+    color: #55d6ff;
+    font-size: 32px;
+    letter-spacing: 3px;
+}
+
+.payment-header p {
+    color: #aabbd5;
+    font-size: 16px;
+}
+
+/* 資訊區塊 */
+
+.payment-section {
+    margin-bottom: 24px;
+    padding: 25px;
+    border: 1px solid rgba(85, 214, 255, 0.25);
+    border-radius: 16px;
+    background: rgba(20, 34, 61, 0.9);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.payment-section h2 {
+    margin-bottom: 20px;
+    color: #55d6ff;
+    font-size: 21px;
+}
+
+.payment-section p {
+    margin-bottom: 15px;
+    color: #c5d2e5;
+    line-height: 1.7;
+}
+
+/* 金額資訊 */
+
+.payment-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.payment-info div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #c5d2e5;
+}
+
+.payment-info strong {
+    color: #ffffff;
+    font-size: 17px;
+}
+
+.payment-info .payment-total {
+    margin-top: 8px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.payment-total strong {
+    color: #55d6ff;
+    font-size: 25px;
+}
+
+/* 付款提醒 */
+
+.payment-notice {
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(255, 193, 7, 0.1);
+    color: #ffd66b !important;
+    font-size: 14px;
+}
+
+/* 付款按鈕 */
+
+.payment-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.payment-buttons button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#success-payment-btn {
+    background: linear-gradient(135deg, #087fce, #16b8d4);
+}
+
+#failed-payment-btn {
+    background: linear-gradient(135deg, #9b3548, #d64d62);
+}
+
+.payment-buttons button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+.payment-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 付款結果訊息 */
+
+#payment-message {
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* 手機版 */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .payment-header h1 {
+        font-size: 27px;
+    }
+
+    .payment-section {
+        padding: 20px;
+    }
+
+    .payment-info .payment-total strong {
+        font-size: 21px;
+    }
+}

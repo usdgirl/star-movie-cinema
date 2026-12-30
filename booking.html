@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>星影電影院｜電影購票</title>
+
+    <link rel="stylesheet" href="booking.css">
+</head>
+
+<body>
+
+    <header class="booking-header">
+        <h1>🎬 星影電影院</h1>
+        <p>電影購票中心</p>
+    </header>
+
+    <main class="booking-container">
+
+        <h2>選擇購買票數</h2>
+
+        <!-- 電影資訊 -->
+        <section class="booking-movie-info">
+            <h3 id="booking-movie">電影名稱</h3>
+            <p id="booking-showtime">電影場次</p>
+            <p id="booking-price">單張票價</p>
+        </section>
+
+        <!-- 購票數量 -->
+        <section class="ticket-selection">
+
+            <label for="ticket-quantity">
+                購買票數
+            </label>
+
+            <select id="ticket-quantity">
+                <option value="1">1 張</option>
+                <option value="2">2 張</option>
+                <option value="3">3 張</option>
+                <option value="4">4 張</option>
+                <option value="5">5 張</option>
+            </select>
+
+            <p id="booking-total">總金額：NT$0</p>
+
+        </section>
+
+        <button id="confirm-booking-btn">
+            確認購買
+        </button>
+
+        <button onclick="window.location.href='電影.html'">
+            返回上一頁
+        </button>
+
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+
+    <!-- Firebase 初始化 -->
+    <script src="電影.firebase.js"></script>
+
+    <!-- 購票頁面程式 -->
+    <script src="booking.js"></script>
+
+</body>
+</html>

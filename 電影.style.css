@@ -1,0 +1,192 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    background: #10131c;
+    color: white;
+}
+
+header {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #191e2b;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #f5c15d;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #f5c15d;
+}
+
+button, .main-btn {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    background: #e8ad46;
+    color: #171717;
+    padding: 11px 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.hero {
+    min-height: 420px;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, #10131c 15%, #10131cbb 65%, #10131c44),
+        linear-gradient(135deg, #303d5a, #111522);
+}
+
+.subtitle {
+    color: #e8ad46;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+    color: #c7cbd4;
+}
+
+.movie-section {
+    padding: 65px 8%;
+}
+
+.movie-section h2,
+.about h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-desc {
+    color: #a9afbd;
+    margin-bottom: 25px;
+}
+
+#search {
+    width: 100%;
+    max-width: 400px;
+    padding: 13px;
+    border: 1px solid #41495c;
+    border-radius: 7px;
+    background: #202635;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.movie-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 25px;
+}
+
+.movie-card {
+    background: #1d2433;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-6px);
+}
+
+.poster {
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+    background: linear-gradient(135deg, #364c70, #171d30);
+}
+
+.movie-info {
+    padding: 17px;
+}
+
+.movie-info h3 {
+    margin-bottom: 10px;
+}
+
+.movie-info p {
+    color: #b5bdca;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.movie-info button {
+    width: 100%;
+}
+
+.about {
+    padding: 55px 8%;
+    background: #191e2b;
+}
+
+.about p {
+    color: #b5bdca;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #9299a7;
+}
+
+@media (max-width: 650px) {
+    header {
+        height: auto;
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .movie-section {
+        padding: 40px 6%;
+    }
+}

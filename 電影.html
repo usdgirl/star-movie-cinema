@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星影電影院｜電影購票系統</title>
+    <link rel="stylesheet" href="./電影.style.css">
+</head>
+<body>
+
+    <header>
+    <div class="logo">🎬 星影電影院</div>
+
+    <nav>
+        <a href="index.html">首頁</a>
+        <a href="#movies">電影列表</a>
+        <a href="#about">關於我們</a>
+    </nav>
+
+    <div class="header-buttons">
+
+        <button class="login-btn" onclick="login()">
+            Google 登入
+        </button>
+
+        <!-- 管理員後台入口 -->
+        <a href="admin.html"
+           id="admin-entry"
+           style="display: none;">
+            管理員後台
+        </a>
+
+    </div>
+</header>
+
+    <main>
+        <section class="hero">
+            <div>
+                <p class="subtitle">WELCOME TO STAR CINEMA</p>
+                <h1>精彩電影<br>從這裡開始</h1>
+                <p>探索最新電影，選擇喜愛的場次，享受觀影時光。</p>
+                <a href="#movies" class="main-btn">探索電影</a>
+            </div>
+        </section>
+
+        <section id="movies" class="movie-section">
+            <h2>目前上映電影</h2>
+            <p class="section-desc">選擇你想觀看的電影</p>
+
+            <input
+                type="text"
+                id="search"
+                placeholder="搜尋電影名稱..."
+                oninput="searchMovies()"
+            >
+
+            <div id="movie-list" class="movie-list"></div>
+            <!-- 電影詳細資訊 -->
+            <div id="movie-detail" class="movie-detail" style="display: none;">
+
+                <h2 id="detail-title"></h2>
+
+                <p id="detail-category"></p>
+
+                <p id="detail-year"></p>
+
+                <p id="detail-description"></p>
+
+                <button onclick="closeMovieDetail()">
+                    返回電影列表
+                </button>
+
+            </div>
+            <!-- 電影場次 -->
+            <div id="showtime-section" class="showtime-section" style="display: none;">
+
+                <h2>選擇電影場次</h2>
+
+                <div id="showtime-list"></div>
+
+            </div>
+            <!-- 購票區域 -->
+            <div id="booking-section" style="display: none;">
+
+                <h2>購買電影票</h2>
+
+                <p id="booking-movie"></p>
+                <p id="booking-showtime"></p>
+                <p id="booking-price"></p>
+
+                <label for="ticket-quantity">購買票數：</label>
+
+                <select id="ticket-quantity">
+                    <option value="1">1 張</option>
+                    <option value="2">2 張</option>
+                    <option value="3">3 張</option>
+                    <option value="4">4 張</option>
+                    <option value="5">5 張</option>
+                </select>
+
+                <p id="booking-total">總金額：NT$250</p>
+                <button id="confirm-booking-btn" onclick="confirmBooking()">
+                    確認購買
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- 管理員電影管理區 -->
+        <section id="admin-panel" style="display: none;">
+            <h2>電影管理中心</h2>
+            <p>管理員專用：新增電影</p>
+
+            <form id="add-movie-form">
+
+                <input
+                    type="text"
+                    id="movie-name"
+                    placeholder="電影名稱"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="movie-type"
+                    placeholder="電影類型"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="movie-year"
+                    placeholder="上映年份"
+                    min="1900"
+                    max="2100"
+                    required
+                >
+
+                <button type="submit">新增電影</button>
+
+            </form>
+        </section>
+
+
+        <section id="about" class="about">
+            <h2>關於星影電影院</h2>
+            <p>提供便利的線上電影瀏覽與購票服務。</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 星影電影院 Cinema Booking System</p>
+    </footer>
+
+    <!-- Firebase 程式庫 -->
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+
+    <!-- Firebase 設定 -->
+    <script src="./電影.firebase.js"></script>
+
+    <!-- 電影網站功能 -->
+    <script src="./電影.script.js"></script>
+
+</body>
+</html>

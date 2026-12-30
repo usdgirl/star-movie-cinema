@@ -1,0 +1,291 @@
+
+/* ======================================
+   星影電影院｜選座位頁面
+====================================== */
+
+/* 基本設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    background: #080d18;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* ======================================
+   頁面標題
+====================================== */
+
+.seat-header {
+    text-align: center;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #101d35, #080d18);
+    border-bottom: 1px solid #c9a44c;
+}
+
+.seat-header h1 {
+    color: #e5bd65;
+    margin-bottom: 10px;
+}
+
+.seat-header p {
+    color: #b8c3d6;
+}
+
+/* ======================================
+   主容器
+====================================== */
+
+.seat-container {
+    width: 95%;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #111a2b;
+    border: 1px solid #263957;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.seat-container h2 {
+    text-align: center;
+    color: #e5bd65;
+    margin-bottom: 25px;
+}
+
+/* ======================================
+   電影資訊
+====================================== */
+
+.seat-movie-info {
+    padding: 20px;
+    background: #18243a;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    line-height: 2;
+}
+
+.seat-movie-info h3 {
+    color: #e5bd65;
+    font-size: 23px;
+}
+
+/* ======================================
+   座位區域
+====================================== */
+
+.seat-map-section {
+    text-align: center;
+    padding: 20px;
+    background: #0c1525;
+    border-radius: 12px;
+}
+
+.seat-map-section h3 {
+    color: #e5bd65;
+    margin-bottom: 25px;
+}
+
+/* 電影銀幕 */
+.screen {
+    width: 80%;
+    max-width: 650px;
+    margin: 0 auto 40px;
+    padding: 15px;
+    text-align: center;
+    color: #101522;
+    font-weight: bold;
+    background: linear-gradient(90deg, #c9a44c, #f5df9a, #c9a44c);
+    border-radius: 50% 50% 8px 8px;
+    box-shadow: 0 5px 25px rgba(229, 189, 101, 0.25);
+}
+
+/* ======================================
+   座位排列
+====================================== */
+
+.seat-map {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* 單個座位 */
+.seat {
+    min-width: 0;
+    padding: 10px 2px;
+    border: none;
+    border-radius: 6px 6px 3px 3px;
+    background: #294563;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* 滑鼠移入 */
+.seat.available:hover {
+    background: #527da8;
+    transform: translateY(-3px);
+}
+
+/* 已選座位 */
+.seat.selected {
+    background: #c9a44c;
+    color: #101522;
+    font-weight: bold;
+}
+
+/* 已售座位 */
+.seat.occupied {
+    background: #596273;
+    color: #c4c9d2;
+    cursor: not-allowed;
+}
+
+/* 不可選座位 */
+.seat:disabled {
+    cursor: not-allowed;
+}
+
+/* ======================================
+   座位圖例
+====================================== */
+
+.seat-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+    font-size: 14px;
+}
+
+.seat-legend div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-seat {
+    width: 17px;
+    height: 17px;
+    display: inline-block;
+    border-radius: 4px;
+}
+
+.legend-seat.available {
+    background: #294563;
+}
+
+.legend-seat.selected {
+    background: #c9a44c;
+}
+
+.legend-seat.occupied {
+    background: #596273;
+}
+
+/* ======================================
+   選擇結果
+====================================== */
+
+.seat-result {
+    margin-top: 30px;
+    padding: 20px;
+    background: #18243a;
+    border-radius: 10px;
+    line-height: 2;
+}
+
+.seat-result h3 {
+    color: #e5bd65;
+    margin-bottom: 10px;
+}
+
+#selected-seat-count,
+#seat-total-price {
+    color: #e5bd65;
+    font-weight: bold;
+}
+
+/* ======================================
+   操作按鈕
+====================================== */
+
+.seat-buttons {
+    margin-top: 25px;
+}
+
+.seat-buttons button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #c9a44c;
+    color: #101522;
+    transition: 0.2s;
+}
+
+.seat-buttons button:hover:not(:disabled) {
+    background: #e5bd65;
+}
+
+#confirm-seat-btn:disabled {
+    background: #596273;
+    color: #c4c9d2;
+    cursor: not-allowed;
+}
+
+#back-booking-btn {
+    background: #263957;
+    color: white;
+}
+
+/* ======================================
+   手機版
+====================================== */
+
+@media (max-width: 600px) {
+
+    .seat-container {
+        width: 96%;
+        padding: 15px;
+        margin: 25px auto;
+    }
+
+    .seat-map-section {
+        padding: 12px 5px;
+    }
+
+    .seat-map {
+        gap: 5px;
+    }
+
+    .seat {
+        padding: 9px 0;
+        font-size: 10px;
+    }
+
+    .seat-legend {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .screen {
+        width: 90%;
+        font-size: 13px;
+    }
+
+}

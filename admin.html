@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星影電影院｜管理後台</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <style>
+       .admin-container {
+          visibility: hidden;
+      }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- 左側導覽列 -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            🎬 星影電影院
+            <span>ADMIN PANEL</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">管理選單</p>
+
+            <a href="#dashboard" class="nav-item active">
+                🏠 儀表板
+            </a>
+
+            <a href="#movies" class="nav-item">
+                🎞 電影管理
+            </a>
+
+            <a href="#showtimes" class="nav-item">
+                🕒 場次管理
+            </a>
+
+            <a href="#bookings" class="nav-item">
+                🎟 訂單管理
+            </a>
+
+            <a href="#users" class="nav-item">
+            📊 使用者統計
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="電影.html" class="nav-item">
+                ↩ 返回前台
+            </a>
+
+            <button id="logout-btn">
+                登出帳號
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- 右側主要內容 -->
+    <main class="main-content">
+
+        <!-- 頂部 -->
+        <header class="topbar">
+
+            <div>
+                <h1>管理儀表板</h1>
+                <p>歡迎回到星影電影院管理中心</p>
+            </div>
+
+            <div class="admin-profile">
+                <span>管理員</span>
+                <div class="admin-avatar">A</div>
+            </div>
+
+        </header>
+
+
+        <!-- 儀表板 -->
+        <section id="dashboard" class="content-section">
+
+            <h2>系統概況</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>電影總數</p>
+                    <h3 id="movie-count">0</h3>
+                    <span>部電影</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>場次總數</p>
+                    <h3 id="showtime-count">0</h3>
+                    <span>個場次</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>訂單總數</p>
+                    <h3 id="booking-count">0</h3>
+                    <span>筆訂單</span>
+                </div>
+
+                
+
+            </div>
+
+            <div class="welcome-card">
+                <h2>歡迎使用管理系統</h2>
+                <p>
+                    在這裡管理電影資料、播放場次、
+                    會員與購票訂單。
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- 電影管理 -->
+<section id="movies" class="content-section">
+    <div class="section-header">
+        <div>
+            <h2>電影管理</h2>
+            <p>管理上映電影與電影資料。</p>
+        </div>
+
+        <button id="add-movie-btn" class="primary-btn">
+            ＋ 新增電影
+        </button>
+    </div>
+
+    <!-- 新增電影表單 -->
+    <div id="movie-form-container" style="display: none;">
+        <h3 id="movie-form-title">新增電影</h3>
+
+        <form id="movie-form">
+            <input type="hidden" id="edit-movie-id">
+
+            <label for="movie-title">電影名稱</label>
+            <input type="text" id="movie-title" required>
+
+            <label for="movie-category">電影類型</label>
+            <input type="text" id="movie-category" required>
+
+            <label for="movie-year">上映年份</label>
+            <input type="number" id="movie-year"
+                   min="1900" max="2100" required>
+
+            <label for="movie-description">電影介紹</label>
+            <textarea id="movie-description" rows="4"></textarea>
+
+            <label for="movie-status">上映狀態</label>
+            <select id="movie-status">
+                <option value="active">上映中</option>
+                <option value="inactive">未上映</option>
+            </select>
+
+            <button type="submit">儲存電影</button>
+            <button type="button" id="cancel-movie-btn">取消</button>
+        </form>
+    </div>
+
+    <!-- 電影列表 -->
+    <div id="movie-management">
+        <p>正在載入電影資料...</p>
+    </div>
+</section>
+
+
+        <!-- 場次管理 -->
+<section id="showtimes" class="content-section">
+
+    <div class="section-header">
+        <div>
+            <h2>場次管理</h2>
+            <p>管理電影播放日期、時間、放映廳與票價。</p>
+        </div>
+
+        <button id="add-showtime-btn" class="primary-btn">
+            ＋ 新增場次
+        </button>
+    </div>
+
+    <!-- 新增場次表單 -->
+    <div id="showtime-form-container" style="display: none;">
+
+        <h3 id="showtime-form-title">新增場次</h3>
+
+        <form id="showtime-form">
+
+            <input type="hidden" id="edit-showtime-id">
+
+            <label for="showtime-movie">選擇電影</label>
+            <select id="showtime-movie" required>
+                <option value="">請選擇電影</option>
+            </select>
+
+            <label for="showtime-date">播放日期</label>
+            <input type="date" id="showtime-date" required>
+
+            <label for="showtime-start">開始時間</label>
+            <input type="time" id="showtime-start" required>
+
+            <label for="showtime-end">結束時間</label>
+            <input type="time" id="showtime-end" required>
+
+            <label for="showtime-hall">放映廳</label>
+            <select id="showtime-hall" required>
+                <option value="">請選擇放映廳</option>
+                <option value="1廳">1 廳</option>
+                <option value="2廳">2 廳</option>
+                <option value="3廳">3 廳</option>
+            </select>
+
+            <label for="showtime-price">票價</label>
+            <input
+                type="number"
+                id="showtime-price"
+                min="1"
+                max="10000"
+                required
+            >
+
+            <button type="submit">儲存場次</button>
+
+            <button type="button" id="cancel-showtime-btn">
+                取消
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- 場次列表 -->
+    <div id="showtime-management">
+        <p>正在載入場次資料...</p>
+    </div>
+
+</section>
+
+
+        
+    <!-- 訂單管理 -->
+    <section id="bookings" class="content-section">
+
+        <div class="section-header">
+            <div>
+                <h2>訂單管理</h2>
+                <p>查看會員購票紀錄與訂單資訊。</p>
+            </div>
+        </div>
+
+        <!-- 訂單列表 -->
+        <div id="booking-management">
+
+            <p>正在載入訂單資料...</p>
+
+        </div>
+
+        <!-- ====================================== -->
+        <!-- 餐飲訂單管理 -->
+        <!-- ====================================== -->
+
+        <div class="section-header" style="margin-top: 40px;">
+
+            <div>
+                <h2>餐飲訂單管理</h2>
+                <p>查看會員購買的爆米花、飲料及套餐。</p>
+            </div>
+
+        </div>
+
+        <!-- 餐飲訂單列表 -->
+        <div id="food-order-management">
+
+            <p>正在載入餐飲訂單資料...</p>
+
+        </div>
+
+    </section>
+
+
+
+        <!-- 會員管理 -->
+        <!-- 使用者統計 -->
+<section id="users" class="content-section">
+
+    <div class="section-header">
+        <div>
+            <h2>使用者統計</h2>
+            <p>查看網站註冊使用者與管理員人數。</p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+
+        <!-- 註冊使用者 -->
+        <div class="stat-card">
+            <p>註冊使用者總數</p>
+            <h3 id="total-user-count">0</h3>
+            <span>個帳號</span>
+        </div>
+
+        <!-- 一般使用者 -->
+        <div class="stat-card">
+            <p>一般使用者</p>
+            <h3 id="normal-user-count">0</h3>
+            <span>個帳號</span>
+        </div>
+
+        <!-- 管理員 -->
+        <div class="stat-card">
+            <p>管理員人數</p>
+            <h3 id="admin-user-count">0</h3>
+            <span>位管理員</span>
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+
+<script src="電影.firebase.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>

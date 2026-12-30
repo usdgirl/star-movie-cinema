@@ -1,0 +1,98 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>星影電影院｜餐飲加購</title>
+
+    <link rel="stylesheet" href="food.css">
+</head>
+
+<body>
+
+    <header class="food-header">
+        <h1>星影電影院</h1>
+        <p>餐飲加購專區</p>
+    </header>
+
+    <main class="food-container">
+
+        <!-- 電影訂單資訊 -->
+        <section class="food-order-info">
+            <h2>電影票訂單</h2>
+            <p>訂單編號：<span id="food-booking-id">載入中...</span></p>
+        </section>
+
+        <!-- 商品分類 -->
+        <section class="food-section">
+            <h2>選購餐飲</h2>
+
+            <div class="food-categories">
+                <button class="category-button active" data-category="all">
+                    全部商品
+                </button>
+
+                <button class="category-button" data-category="popcorn">
+                    爆米花
+                </button>
+
+                <button class="category-button" data-category="drink">
+                    飲料
+                </button>
+
+                <button class="category-button" data-category="combo">
+                    套餐
+                </button>
+            </div>
+
+            <!-- 商品列表 -->
+            <div id="food-product-list" class="food-product-list">
+
+                <p>商品載入中...</p>
+
+            </div>
+        </section>
+
+        <!-- 購物車 -->
+        <section class="food-cart">
+            <h2>我的購物車</h2>
+
+            <div id="food-cart-list">
+                <p>尚未選購商品</p>
+            </div>
+
+            <div class="food-cart-total">
+                <span>餐飲總金額</span>
+                <strong id="food-total-price">NT$0</strong>
+            </div>
+
+            <button id="confirm-food-btn">
+                確認餐飲加購
+            </button>
+
+            <button id="skip-food-btn">
+                暫不購買，完成購票
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+
+    <!-- Firebase 初始化 -->
+    <script src="電影.firebase.js"></script>
+
+    <!-- 餐飲加購程式 -->
+    <script src="food.js"></script>
+
+</body>
+</html>
+```

@@ -1,0 +1,261 @@
+/* ======================================
+   星影電影院｜餐飲加購頁面
+====================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #080d18;
+    color: #e8f0ff;
+    font-family: Arial, "Noto Sans TC", sans-serif;
+}
+
+/* 頁面標題 */
+
+.food-header {
+    text-align: center;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #101827, #1b2d49);
+    border-bottom: 1px solid rgba(80, 160, 255, 0.25);
+}
+
+.food-header h1 {
+    margin: 0;
+    color: #79bdff;
+    font-size: 30px;
+}
+
+.food-header p {
+    margin: 10px 0 0;
+    color: #aebbd0;
+}
+
+/* 主要內容 */
+
+.food-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+/* 訂單資訊 */
+
+.food-order-info {
+    background: #101827;
+    border: 1px solid rgba(80, 160, 255, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.food-order-info h2 {
+    color: #79bdff;
+    margin-top: 0;
+}
+
+.food-order-info p {
+    color: #aebbd0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* 商品區域 */
+
+.food-section {
+    margin-bottom: 35px;
+}
+
+.food-section h2,
+.food-cart h2 {
+    color: #79bdff;
+    margin-bottom: 20px;
+}
+
+/* 商品分類 */
+
+.food-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.category-button {
+    padding: 10px 20px;
+    border: 1px solid #334766;
+    border-radius: 20px;
+    background: #101827;
+    color: #cbd8eb;
+    cursor: pointer;
+}
+
+.category-button:hover,
+.category-button.active {
+    background: #2879c9;
+    border-color: #2879c9;
+    color: white;
+}
+
+/* 商品列表 */
+
+.food-product-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.food-product-card {
+    background: linear-gradient(145deg, #18243a, #101827);
+    border: 1px solid rgba(80, 160, 255, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.food-product-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #26364d;
+}
+
+.food-product-card h3 {
+    color: #e8f0ff;
+    margin: 15px 0 8px;
+}
+
+.food-product-card p {
+    color: #ffd477;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.food-product-card button {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 7px;
+    background: #2879c9;
+    color: white;
+    cursor: pointer;
+}
+
+.food-product-card button:hover {
+    background: #3995ec;
+}
+
+/* 購物車 */
+
+.food-cart {
+    background: #101827;
+    border: 1px solid rgba(80, 160, 255, 0.25);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.food-cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.food-cart-item strong {
+    color: #ffd477;
+}
+
+.food-cart-item button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    background: #a83d4b;
+    color: white;
+    cursor: pointer;
+}
+
+.food-cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.food-cart-total strong {
+    color: #ffd477;
+    font-size: 25px;
+}
+
+/* 確認按鈕 */
+
+#confirm-food-btn,
+#skip-food-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#confirm-food-btn {
+    background: #2879c9;
+    color: white;
+}
+
+#skip-food-btn {
+    background: #26364d;
+    color: #dce8fa;
+}
+
+#confirm-food-btn:hover {
+    background: #3995ec;
+}
+
+#skip-food-btn:hover {
+    background: #354c6b;
+}
+
+/* 手機版 */
+
+@media (max-width: 700px) {
+
+    .food-product-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .food-product-card {
+        padding: 12px;
+    }
+
+    .food-product-image {
+        height: 110px;
+    }
+
+    .food-container {
+        width: 94%;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .food-product-list {
+        grid-template-columns: 1fr;
+    }
+
+    .food-header h1 {
+        font-size: 24px;
+    }
+
+}

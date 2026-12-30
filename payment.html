@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星影電影院｜模擬付款</title>
+
+    <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+    <main class="payment-container">
+
+        <header class="payment-header">
+            <h1>星影電影院</h1>
+            <p>訂單付款</p>
+        </header>
+
+        <!-- 訂單資訊 -->
+        <section class="payment-section">
+            <h2>訂單資訊</h2>
+
+            <p>
+                訂單編號：
+                <span id="payment-booking-id">載入中...</span>
+            </p>
+
+            <div class="payment-info">
+                <div>
+                    <span>電影票金額</span>
+                    <strong id="ticket-total">NT$0</strong>
+                </div>
+
+                <div>
+                    <span>餐飲金額</span>
+                    <strong id="food-total">NT$0</strong>
+                </div>
+
+                <div class="payment-total">
+                    <span>應付總金額</span>
+                    <strong id="grand-total">NT$0</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模擬付款 -->
+        <section class="payment-section">
+            <h2>模擬付款</h2>
+
+            <p class="payment-notice">
+                本頁面僅供課程測試，不會進行真實信用卡交易。
+            </p>
+
+            <div class="payment-buttons">
+                <button id="success-payment-btn">
+                    模擬付款成功
+                </button>
+
+                <button id="failed-payment-btn">
+                    模擬付款失敗
+                </button>
+            </div>
+
+            <p id="payment-message"></p>
+        </section>
+
+    </main>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+
+    <script src="電影.firebase.js"></script>
+    <script src="payment.js"></script>
+
+</body>
+</html>

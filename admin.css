@@ -1,0 +1,401 @@
+/* 基本設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Noto Sans TC", Arial, sans-serif;
+    background: #080d18;
+    color: #ffffff;
+}
+
+/* 整體版面 */
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 左側選單 */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #101827;
+    border-right: 1px solid #263247;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+/* Logo */
+.sidebar-logo {
+    color: #e5bd65;
+    font-size: 21px;
+    font-weight: bold;
+    padding: 10px 5px 30px;
+}
+
+.sidebar-logo span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #77869d;
+    margin-top: 7px;
+}
+
+/* 選單標題 */
+.nav-title {
+    color: #77869d;
+    font-size: 12px;
+    margin: 15px 10px;
+}
+
+/* 選單按鈕 */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    display: block;
+    padding: 14px;
+    color: #aebbd0;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #263247;
+    color: #e5bd65;
+}
+
+/* 左側底部 */
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-bottom button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    background: #33252a;
+    border: 1px solid #71434b;
+    border-radius: 8px;
+    color: #ffb5b5;
+    cursor: pointer;
+}
+
+.sidebar-bottom button:hover {
+    background: #573039;
+}
+
+/* 右側內容 */
+.main-content {
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    padding: 35px;
+}
+
+/* 頂部 */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #263247;
+}
+
+.topbar h1 {
+    font-size: 28px;
+    color: #e5bd65;
+}
+
+.topbar p {
+    color: #8997aa;
+    margin-top: 8px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c5cfdd;
+}
+
+.admin-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #d6ad55;
+    color: #101827;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+/* 內容區 */
+.content-section {
+    margin-bottom: 40px;
+    scroll-margin-top: 25px;
+}
+
+.content-section h2 {
+    color: #e5bd65;
+    margin-bottom: 22px;
+}
+
+.content-section > p {
+    color: #8997aa;
+    margin-bottom: 20px;
+}
+
+/* 統計卡片 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: #121d2e;
+    border: 1px solid #263247;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #d6ad55;
+}
+
+.stat-card p {
+    color: #9aa9bd;
+}
+
+.stat-card h3 {
+    font-size: 34px;
+    color: #e5bd65;
+    margin: 18px 0 8px;
+}
+
+.stat-card span {
+    font-size: 13px;
+    color: #77869d;
+}
+
+/* 歡迎卡片 */
+.welcome-card {
+    margin-top: 30px;
+    padding: 35px;
+    background: linear-gradient(135deg, #17243a, #101827);
+    border: 1px solid #34445e;
+    border-radius: 12px;
+}
+
+.welcome-card h2 {
+    color: #e5bd65;
+    margin-bottom: 15px;
+}
+
+.welcome-card p {
+    color: #aebbd0;
+    line-height: 1.8;
+}
+
+/* 手機版 */
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 75px;
+        padding: 15px 8px;
+    }
+
+    .sidebar-logo {
+        font-size: 0;
+    }
+
+    .sidebar-logo span {
+        display: none;
+    }
+
+    .nav-item {
+        font-size: 0;
+        text-align: center;
+        padding: 14px 5px;
+    }
+
+    .sidebar-bottom button {
+        font-size: 0;
+    }
+
+    .main-content {
+        width: calc(100% - 75px);
+        margin-left: 75px;
+        padding: 20px 12px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+}
+
+
+/* ======================================
+   星影電影院｜訂單卡片
+====================================== */
+
+.booking-card {
+    background: linear-gradient(145deg, #18243a, #101827);
+    border: 1px solid rgba(80, 160, 255, 0.25);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 22px;
+    color: #e8f0ff;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.booking-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(80, 160, 255, 0.7);
+}
+
+/* 電影名稱與訂單狀態 */
+.booking-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.booking-card-header h3 {
+    color: #79bdff;
+    font-size: 21px;
+    margin: 0;
+}
+
+/* 訂單狀態 */
+.booking-card-status {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(126, 224, 176, 0.12);
+    color: #7ee0b0;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* 訂單編號與會員 UID */
+.booking-card-meta {
+    margin-bottom: 18px;
+}
+
+.booking-card-meta p {
+    font-size: 11px;
+    color: #8295b3;
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+/* 雙欄資訊 */
+.booking-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* 單項資訊 */
+.booking-card-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 13px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 9px;
+    min-width: 0;
+}
+
+.booking-card-item span {
+    font-size: 12px;
+    color: #8295b3;
+}
+
+.booking-card-item strong {
+    font-size: 14px;
+    color: #e8f0ff;
+    overflow-wrap: anywhere;
+}
+
+/* 訂單總金額 */
+.booking-card-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.booking-card-total span {
+    color: #aebbd0;
+    font-size: 14px;
+}
+
+.booking-card-total strong {
+    color: #ffd477;
+    font-size: 23px;
+}
+
+/* 手機版 */
+@media (max-width: 600px) {
+
+    .booking-card {
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    .booking-card-header h3 {
+        font-size: 17px;
+    }
+
+    .booking-card-grid {
+        gap: 8px;
+    }
+
+    .booking-card-item {
+        padding: 10px;
+    }
+
+    .booking-card-item strong {
+        font-size: 12px;
+    }
+
+    .booking-card-total strong {
+        font-size: 19px;
+    }
+
+}

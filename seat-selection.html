@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>星影電影院｜選擇座位</title>
+
+    <link rel="stylesheet" href="seat-selection.css">
+</head>
+
+<body>
+
+    <!-- 頁面標題 -->
+    <header class="seat-header">
+
+        <h1>🎬 星影電影院</h1>
+
+        <p>選擇你的觀影座位</p>
+
+    </header>
+
+
+    <main class="seat-container">
+
+        <h2>選擇座位</h2>
+
+
+        <!-- 電影資訊 -->
+        <section class="seat-movie-info">
+
+            <h3 id="seat-movie-name">電影名稱</h3>
+
+            <p id="seat-showtime">電影場次</p>
+
+            <p id="seat-hall">影廳資訊</p>
+
+            <p id="seat-ticket-count">購買票數</p>
+
+        </section>
+
+
+        <!-- 座位圖 -->
+        <section class="seat-map-section">
+
+            <h3>請選擇座位</h3>
+
+            <!-- 電影銀幕 -->
+            <div class="screen">
+
+                電影銀幕 SCREEN
+
+            </div>
+
+
+            <!-- 座位排列 -->
+            <div id="seat-map" class="seat-map">
+
+                <!-- JavaScript 自動產生座位 -->
+
+            </div>
+
+
+            <!-- 座位圖例 -->
+            <div class="seat-legend">
+
+                <div>
+                    <span class="legend-seat available"></span>
+                    可選座位
+                </div>
+
+                <div>
+                    <span class="legend-seat selected"></span>
+                    已選座位
+                </div>
+
+                <div>
+                    <span class="legend-seat occupied"></span>
+                    已售座位
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 選擇結果 -->
+        <section class="seat-result">
+
+            <h3>選擇結果</h3>
+
+            <p id="selected-seat-count">
+                已選擇：0 / 0 個座位
+            </p>
+
+            <p id="selected-seat-list">
+                尚未選擇座位
+            </p>
+
+            <p id="seat-total-price">
+                總金額：NT$0
+            </p>
+
+        </section>
+
+
+        <!-- 操作按鈕 -->
+        <div class="seat-buttons">
+
+            <button id="confirm-seat-btn" disabled>
+                確認座位
+            </button>
+
+            <button id="back-booking-btn">
+                返回購票頁面
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+
+
+    <!-- Firebase 初始化 -->
+    <script src="電影.firebase.js"></script>
+
+
+    <!-- 選座位程式 -->
+    <script src="seat-selection.js"></script>
+
+</body>
+
+</html>

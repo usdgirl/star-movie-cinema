@@ -1,0 +1,122 @@
+/* 基本設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    background: #080d18;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* 頁面標題 */
+.booking-header {
+    text-align: center;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #101d35, #080d18);
+    border-bottom: 1px solid #c9a44c;
+}
+
+.booking-header h1 {
+    color: #e5bd65;
+    margin-bottom: 10px;
+}
+
+.booking-header p {
+    color: #b8c3d6;
+}
+
+/* 購票主容器 */
+.booking-container {
+    width: 90%;
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #111a2b;
+    border: 1px solid #263957;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.booking-container h2 {
+    color: #e5bd65;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* 電影資訊 */
+.booking-movie-info {
+    padding: 20px;
+    background: #18243a;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    line-height: 2;
+}
+
+.booking-movie-info h3 {
+    color: #e5bd65;
+    font-size: 23px;
+}
+
+/* 票數選擇 */
+.ticket-selection {
+    margin-bottom: 25px;
+}
+
+.ticket-selection label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.ticket-selection select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    background: #080d18;
+    color: white;
+    border: 1px solid #c9a44c;
+    font-size: 16px;
+}
+
+#booking-total {
+    margin-top: 20px;
+    color: #e5bd65;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* 按鈕 */
+.booking-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #c9a44c;
+    color: #101522;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.booking-container button:hover {
+    background: #e5bd65;
+}
+
+.booking-container button:last-child {
+    background: #263957;
+    color: white;
+}
+
+/* 手機版 */
+@media (max-width: 600px) {
+    .booking-container {
+        width: 92%;
+        padding: 22px;
+        margin: 30px auto;
+    }
+}

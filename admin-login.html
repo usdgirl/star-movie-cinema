@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理員登入｜星影電影院</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #080d18;
+            font-family: "Noto Sans TC", Arial, sans-serif;
+            color: white;
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 420px;
+            padding: 45px 35px;
+            background: #121d2e;
+            border: 1px solid #34445e;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .logo {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #e5bd65;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #8997aa;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        .google-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #e5bd65;
+            color: #101827;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .google-btn:hover {
+            background: #f4d58c;
+            transform: translateY(-2px);
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 25px;
+            color: #8997aa;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            color: #e5bd65;
+        }
+
+        .notice {
+            margin-top: 25px;
+            color: #77869d;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        #login-message {
+            margin-top: 18px;
+            font-size: 14px;
+            color: #e5bd65;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">🎬</div>
+
+        <h1>管理員登入</h1>
+
+        <p class="subtitle">
+            星影電影院 ADMIN PORTAL
+        </p>
+
+        <!-- Google 登入 -->
+        <button class="google-btn" id="google-login-btn">
+            使用 Google 帳號登入
+        </button>
+
+        <!-- 分隔線 -->
+        <p style="margin: 22px 0; color: #8997aa;">
+            或使用測試管理員帳號
+        </p>
+
+        <!-- 電子郵件登入 -->
+        <input
+            type="email"
+            id="admin-email"
+            placeholder="管理員電子郵件"
+            autocomplete="username"
+            style="width: 100%; padding: 13px; margin-bottom: 12px;
+            border-radius: 8px; border: 1px solid #34445e;
+            background: #080d18; color: white;"
+        >
+
+        <input
+            type="password"
+            id="admin-password"
+            placeholder="管理員密碼"
+            autocomplete="current-password"
+            style="width: 100%; padding: 13px; margin-bottom: 15px;
+            border-radius: 8px; border: 1px solid #34445e;
+            background: #080d18; color: white;"
+        >
+
+        <button class="google-btn" id="email-login-btn">
+            使用電子郵件登入
+        </button>
+
+        <p id="login-message"></p>
+
+        <a href="電影.html" class="back-btn">
+            ← 返回電影首頁
+        </a>
+
+        <p class="notice">
+            此頁面僅供授權管理員使用。<br>
+            登入後系統將自動確認帳號權限。
+        </p>
+
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+
+    <!-- Firebase 初始化 -->
+    <script src="電影.firebase.js"></script>
+
+    <!-- 管理員登入功能 -->
+    <script src="admin-login.js"></script>
+
+</body>
+</html>
