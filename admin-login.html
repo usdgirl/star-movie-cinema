@@ -103,10 +103,10 @@
 
         <div class="logo">🎬</div>
 
-        <h1>管理員登入</h1>
+        <h1>會員登入／註冊</h1>
 
         <p class="subtitle">
-            星影電影院 ADMIN PORTAL
+            WELCOME TO STAR CINEMA
         </p>
 
         <!-- Google 登入 -->
@@ -116,14 +116,14 @@
 
         <!-- 分隔線 -->
         <p style="margin: 22px 0; color: #8997aa;">
-            或使用測試管理員帳號
+            或使用電子郵件登入／註冊
         </p>
 
         <!-- 電子郵件登入 -->
         <input
             type="email"
             id="admin-email"
-            placeholder="管理員電子郵件"
+            placeholder="電子郵件地址"
             autocomplete="username"
             style="width: 100%; padding: 13px; margin-bottom: 12px;
             border-radius: 8px; border: 1px solid #34445e;
@@ -133,15 +133,29 @@
         <input
             type="password"
             id="admin-password"
-            placeholder="管理員密碼"
+            placeholder="登入密碼"
             autocomplete="current-password"
             style="width: 100%; padding: 13px; margin-bottom: 15px;
             border-radius: 8px; border: 1px solid #34445e;
             background: #080d18; color: white;"
         >
 
-        <button class="google-btn" id="email-login-btn">
+        <!-- 電子郵件登入 -->
+        <button
+            class="google-btn"
+            id="email-login-btn"
+            style="margin-top: 12px;"
+        >
             使用電子郵件登入
+        </button>
+
+        <!-- 電子郵件註冊 -->
+        <button
+            class="google-btn"
+            id="register-btn"
+            style="margin-top: 12px; background: #34445e; color: white;"
+        >
+            註冊會員
         </button>
 
         <p id="login-message"></p>
@@ -151,8 +165,8 @@
         </a>
 
         <p class="notice">
-            此頁面僅供授權管理員使用。<br>
-            登入後系統將自動確認帳號權限。
+            歡迎加入星影電影院！<br>
+            登入後系統將自動辨識會員或管理員身分。
         </p>
 
     </div>
